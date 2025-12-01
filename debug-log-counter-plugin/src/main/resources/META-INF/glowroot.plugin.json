@@ -1,0 +1,25 @@
+{
+  "id": "debug-log-counter",
+  "name": "Debug Log Counter",
+  "aspects": [
+    "com.example.glowrootdebug.DebugLogAspect"
+  ],
+  "properties": [
+    {
+      "name": "enabled",
+      "type": "boolean",
+      "label": "Enable Debug Log Counter",
+      "default": true
+    }
+  ],
+  "instrumentation": [
+    {
+      "className": "org.slf4j.Logger",
+      "methodName": "debug",
+      "methodParameterTypes": [ "java.lang.String" ],
+      "captureKind": "trace-entry",
+      "traceEntryMessageTemplate": "debug log",
+      "timerName": "debugLogs"
+    }
+  ]
+}
